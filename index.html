@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMR – Die Zukunft der Kernenergie</title>
+  <style>
+    :root {
+      --blau: #0a1628;
+      --hellblau: #1e3a5f;
+      --akzent: #00c6ff;
+      --akzent2: #0072ff;
+      --text: #e8f0fe;
+      --grau: #a0b0c8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--blau);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 60%, #0a2a4a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,198,255,0.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    }
+
+    .atom-icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--akzent), var(--akzent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--grau);
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 2rem;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 1.1rem;
+      color: #c8d8f0;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0,198,255,0.15);
+      border: 1px solid rgba(0,198,255,0.4);
+      color: var(--akzent);
+      padding: 0.4rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .section-title span {
+      color: var(--akzent);
+    }
+
+    .section-sub {
+      color: var(--grau);
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+
+    /* WAS IST EIN SMR */
+    .was-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .was-text p {
+      color: #c8d8f0;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .vergleich-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,198,255,0.2);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .vergleich-box h4 {
+      color: var(--akzent);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .vergleich-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.95rem;
+    }
+
+    .vergleich-row:last-child { border-bottom: none; }
+    .vergleich-row .label { color: var(--grau); }
+    .vergleich-row .val-gross { color: #ff8080; }
+    .vergleich-row .val-smr { color: var(--akzent); font-weight: 600; }
+
+    /* VORTEILE */
+    .vorteile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .vorteil-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,198,255,0.15);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .vorteil-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,198,255,0.5);
+    }
+
+    .vorteil-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .vorteil-card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--text); }
+    .vorteil-card p { font-size: 0.9rem; color: var(--grau); }
+
+    /* UNTERNEHMEN */
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .company-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: border-color 0.2s;
+    }
+
+    .company-card:hover { border-color: rgba(0,198,255,0.4); }
+
+    .company-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .company-name { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .company-reactor { font-size: 0.85rem; color: var(--akzent); font-weight: 600; }
+
+    .company-status {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .status-active { background: rgba(0,200,100,0.15); color: #00c864; border: 1px solid rgba(0,200,100,0.3); }
+    .status-dev { background: rgba(255,165,0,0.12); color: #ffb347; border: 1px solid rgba(255,165,0,0.3); }
+    .status-approved { background: rgba(0,198,255,0.12); color: var(--akzent); border: 1px solid rgba(0,198,255,0.3); }
+
+    .company-card p { font-size: 0.9rem; color: var(--grau); margin-bottom: 1rem; }
+
+    .company-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      font-size: 0.78rem;
+      color: var(--grau);
+      background: rgba(255,255,255,0.06);
+      padding: 0.2rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    /* STATS */
+    .stats-section {
+      background: linear-gradient(135deg, rgba(0,114,255,0.08), rgba(0,198,255,0.05));
+      border: 1px solid rgba(0,198,255,0.15);
+      border-radius: 24px;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat-item {}
+    .stat-number {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--akzent), var(--akzent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { color: var(--grau); font-size: 0.9rem; margin-top: 0.3rem; }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--akzent), var(--akzent2));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.7rem;
+      top: 0.4rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--akzent);
+      border: 2px solid var(--blau);
+      box-shadow: 0 0 8px var(--akzent);
+    }
+
+    .timeline-year {
+      font-size: 0.8rem;
+      color: var(--akzent);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h4 { font-size: 1rem; margin: 0.2rem 0; }
+    .timeline-item p { font-size: 0.88rem; color: var(--grau); }
+
+    /* FOOTER */
+    footer {
+      background: rgba(0,0,0,0.3);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--grau);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--akzent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .sources-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .source-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.25rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .was-grid { grid-template-columns: 1fr; }
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(0,198,255,0.2), transparent);
+      margin: 0 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="atom-icon">⚛️</div>
+    <h1>SMR Reaktoren</h1>
+    <h2>Small Modular Reactors – Die neue Kernkraft</h2>
+    <p>Kompakter, schneller, günstiger zu bauen – SMRs könnten die Energiewende revolutionieren und saubere Grundlastenergie für das 21. Jahrhundert liefern.</p>
+    <span class="badge">Stand: 2025 / 2026</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- WAS IST EIN SMR -->
+  <section>
+    <div class="section-title">Was ist ein <span>SMR</span>?</div>
+    <div class="section-sub">Small Modular Reactor – Kernkraft in neuer Dimension</div>
+    <div class="was-grid">
+      <div class="was-text">
+        <p>SMRs sind Kernreaktoren mit einer Leistung von <strong>bis zu 300 MWe</strong> – deutlich kleiner als konventionelle Großkraftwerke mit über 1.000 MWe. Das entscheidende Prinzip: Die Komponenten werden in Fabriken vorgefertigt und erst vor Ort zusammengebaut.</p>
+        <p>Diese „modulare" Bauweise verkürzt die Bauzeit drastisch von 15 auf rund <strong>5 Jahre</strong>, senkt das Kapitalrisiko und erlaubt den Bau an Standorten, die für große Reaktoren ungeeignet wären – z.B. abgelegene Industriegebiete oder stillgelegte Kohlekraftwerke.</p>
+        <p>Weltweit befinden sich derzeit <strong>74 SMR-Projekte</strong> in der Entwicklung. Die ersten kommerziellen Anlagen sollen um <strong>2030</strong> in Betrieb gehen.</p>
+      </div>
+      <div class="vergleich-box">
+        <h4>SMR vs. Großreaktor</h4>
+        <div class="vergleich-row">
+          <span class="label">Leistung</span>
+          <span class="val-gross">1.000+ MWe</span>
+          <span class="val-smr">≤ 300 MWe</span>
+        </div>
+        <div class="vergleich-row">
+          <span class="label">Bauzeit</span>
+          <span class="val-gross">10–20 Jahre</span>
+          <span class="val-smr">3–7 Jahre</span>
+        </div>
+        <div class="vergleich-row">
+          <span class="label">Produktion</span>
+          <span class="val-gross">Vor Ort</span>
+          <span class="val-smr">Fabrik (modular)</span>
+        </div>
+        <div class="vergleich-row">
+          <span class="label">Kapitalbedarf</span>
+          <span class="val-gross">Sehr hoch</span>
+          <span class="val-smr">Deutlich geringer</span>
+        </div>
+        <div class="vergleich-row">
+          <span class="label">Standorte</span>
+          <span class="val-gross">Begrenzt</span>
+          <span class="val-smr">Sehr flexibel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- VORTEILE -->
+  <section>
+    <div class="section-title">Die wichtigsten <span>Vorteile</span></div>
+    <div class="section-sub">Warum SMRs die Energiediskussion neu entfachen</div>
+    <div class="vorteile-grid">
+      <div class="vorteil-card">
+        <div class="vorteil-icon">🏭</div>
+        <h3>Serienfertigung</h3>
+        <p>Wie bei Flugzeugen: Standardisierte Module werden in Fabriken produziert – das senkt Kosten durch Lerneffekte und Qualitätskontrolle.</p>
+      </div>
+      <div class="vorteil-card">
+        <div class="vorteil-icon">⚡</div>
+        <h3>Grundlastfähig</h3>
+        <p>Anders als Solar oder Wind liefern SMRs rund um die Uhr stabile Energie – unverzichtbar für eine verlässliche Stromversorgung.</p>
+      </div>
+      <div class="vorteil-card">
+        <div class="vorteil-icon">🌱</div>
+        <h3>CO₂-arm</h3>
+        <p>Kernenergie gehört zu den emissionsärmsten Energieformen überhaupt – SMRs machen diese saubere Energie breiter zugänglich.</p>
+      </div>
+      <div class="vorteil-card">
+        <div class="vorteil-icon">💰</div>
+        <h3>Geringeres Kapitalrisiko</h3>
+        <p>Kürzere Bauzeiten bedeuten: Break-even bis zu 10 Jahre früher als bei konventionellen Reaktoren – attraktiver für private Investoren.</p>
+      </div>
+      <div class="vorteil-card">
+        <div class="vorteil-icon">📍</div>
+        <h3>Flexible Standorte</h3>
+        <p>SMRs können alte Kohlekraftwerksstandorte nutzen, Industrieparks versorgen oder abgelegene Regionen mit Strom beliefern.</p>
+      </div>
+      <div class="vorteil-card">
+        <div class="vorteil-icon">🔒</div>
+        <h3>Passive Sicherheit</h3>
+        <p>Neue Designs nutzen physikalische Prinzipien (Schwerkraft, natürliche Konvektion) statt aktive Systeme – erhöhte inhärente Sicherheit.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ZAHLEN -->
+  <section>
+    <div class="stats-section">
+      <div class="section-title">SMRs in <span>Zahlen</span></div>
+      <div class="section-sub">Der globale Markt nimmt Fahrt auf</div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">74</div>
+          <div class="stat-label">SMR-Projekte weltweit in Entwicklung</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Kommerziell betriebene SMRs (Russland & China)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">$320 Mrd.</div>
+          <div class="stat-label">Projizierte Investitionen 2025–2040</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2030</div>
+          <div class="stat-label">Erste kommerzielle SMRs in USA geplant</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">$400M</div>
+          <div class="stat-label">US-Regierungsförderung pro Projekt (DOE)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- UNTERNEHMEN -->
+  <section>
+    <div class="section-title">Führende <span>Unternehmen</span></div>
+    <div class="section-sub">Wer baut die Reaktoren der Zukunft?</div>
+    <div class="companies-grid">
+
+      <div class="company-card">
+        <div class="company-header">
+          <div>
+            <div class="company-name">NuScale Power</div>
+            <div class="company-reactor">VOYGR / 77 MWe</div>
+          </div>
+          <span class="company-status status-approved">NRC-Zulassung</span>
+        </div>
+        <p>Einziges SMR-Unternehmen mit vollständiger NRC-Designgenehmigung in den USA. Das upgeratet 77 MWe Design erhielt 2025 die zweite Standarddesign-Zulassung.</p>
+        <div class="company-meta">
+          <span class="meta-tag">🇺🇸 USA</span>
+          <span class="meta-tag">Leichtwasser-Reaktor</span>
+          <span class="meta-tag">Betrieb ~2030</span>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-header">
+          <div>
+            <div class="company-name">TerraPower</div>
+            <div class="company-reactor">Natrium / 345–500 MWe</div>
+          </div>
+          <span class="company-status status-dev">Im Bau</span>
+        </div>
+        <p>Bill Gates' Firma baut den Natrium-Reaktor in Kemmerer, Wyoming – auf dem Gelände eines stillgelegten Kohlekraftwerks. Baubeginn: Juni 2024. Innovative Salzspeicher-Technologie für Spitzenlast.</p>
+        <div class="company-meta">
+          <span class="meta-tag">🇺🇸 USA</span>
+          <span class="meta-tag">Natriumgekühlt</span>
+          <span class="meta-tag">Betrieb ~2030</span>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-header">
+          <div>
+            <div class="company-name">GE Vernova Hitachi</div>
+            <div class="company-reactor">BWRX-300</div>
+          </div>
+          <span class="company-status status-dev">In Planung</span>
+        </div>
+        <p>Das DOE förderte TVA mit $400 Mio. für den Bau des BWRX-300 am Clinch River Site – geplant als erster kommerzieller SMR der USA in den frühen 2030ern.</p>
+        <div class="company-meta">
+          <span class="meta-tag">🇺🇸 USA / 🇯🇵 Japan</span>
+          <span class="meta-tag">Siedewasserreaktor</span>
+          <span class="meta-tag">Betrieb frühe 2030er</span>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-header">
+          <div>
+            <div class="company-name">Westinghouse</div>
+            <div class="company-reactor">AP300</div>
+          </div>
+          <span class="company-status status-dev">In Entwicklung</span>
+        </div>
+        <p>Test am Idaho National Laboratory geplant für 2026. Kommerzielle Deployments ab 2029, u.a. in Saskatchewan (Kanada). Basiert auf bewährter AP1000-Technologie.</p>
+        <div class="company-meta">
+          <span class="meta-tag">🇺🇸 USA</span>
+          <span class="meta-tag">Druckwasserreaktor</span>
+          <span class="meta-tag">Betrieb ~2029</span>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-header">
+          <div>
+            <div class="company-name">X-energy</div>
+            <div class="company-reactor">Xe-100</div>
+          </div>
+          <span class="company-status status-dev">In Entwicklung</span>
+        </div>
+        <p>High-temperature gas-cooled Reaktor. Joint Development Agreement mit Centrica für bis zu 12 Reaktoren in Großbritannien (Sept. 2025). Hochtemperatur auch für industrielle Prozesswärme nutzbar.</p>
+        <div class="company-meta">
+          <span class="meta-tag">🇺🇸 USA / 🇬🇧 UK</span>
+          <span class="meta-tag">Gasgekühlter Reaktor</span>
+          <span class="meta-tag">80 MWe</span>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-header">
+          <div>
+            <div class="company-name">CNNC (China)</div>
+            <div class="company-reactor">HTR-PM</div>
+          </div>
+          <span class="company-status status-active">In Betrieb</span>
+        </div>
+        <p>Seit 2023 das weltweit erste kommerziell betriebene Hochtemperatur-SMR. Zusammen mit dem russischen KLT-40S (seit 2020) einer von nur zwei kommerziell laufenden SMRs weltweit.</p>
+        <div class="company-meta">
+          <span class="meta-tag">🇨🇳 China</span>
+          <span class="meta-tag">Gasgekühlter Reaktor</span>
+          <span class="meta-tag">Seit 2023</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="section-title">SMR <span>Meilensteine</span></div>
+    <div class="section-sub">Von der Idee zur kommerziellen Realität</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <h4>Erster kommerzieller SMR in Betrieb</h4>
+        <p>Russland nimmt den KLT-40S auf seinem schwimmenden Kraftwerk „Akademik Lomonosov" in Betrieb – weltweit erstes kommerzielles SMR.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <h4>China startet HTR-PM</h4>
+        <p>China's Hochtemperatur-Reaktor HTR-PM nimmt kommerziellen Betrieb auf – zweiter kommerzieller SMR weltweit.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <h4>TerraPower legt Grundstein</h4>
+        <p>Baubeginn für den Natrium-Reaktor in Kemmerer, Wyoming – auf dem Gelände eines Kohlekraftwerks.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <h4>NuScale erhält zweite NRC-Zulassung / DOE-Milliarden</h4>
+        <p>NuScale's 77 MWe Design erhält Standarddesign-Genehmigung. DOE fördert TVA und Holtec mit je $400 Mio. für frühe SMR-Deployments.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <h4>Westinghouse-Test & DOE-Beschleunigungsprogramm</h4>
+        <p>Test am Idaho National Laboratory geplant. DOE-Programm: Ziel ist Kritikalität von 10 ausgewählten SMR-Projekten bis Juli 4, 2026.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2029–2032</div>
+        <h4>Erste kommerzielle SMRs in den USA</h4>
+        <p>Westinghouse, TerraPower und GE Vernova Hitachi planen kommerzielle Inbetriebnahmen. SMRs könnten zum neuen Standard für Kernkraft werden.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Recherchiert und erstellt mit <strong>Claude AI</strong> · Inhalte basieren auf öffentlichen Quellen (Stand März 2026)</p>
+    <div class="sources-list">
+      <span class="source-tag"><a href="https://world-nuclear.org/information-library/nuclear-power-reactors/small-modular-reactors/small-modular-reactors" target="_blank">World Nuclear Association</a></span>
+      <span class="source-tag"><a href="https://www.iaea.org/newscenter/news/what-are-small-modular-reactors-smrs" target="_blank">IAEA</a></span>
+      <span class="source-tag"><a href="https://www.energy.gov/articles/energy-department-selects-tva-and-holtec-advance-deployment-us-small-modular-reactors" target="_blank">US Dept. of Energy</a></span>
+      <span class="source-tag"><a href="https://www.nuscalepower.com/press-releases/2025/nuscale-powers-small-modular-reactor-smr-achieves-standard-design-approval-from-us-nuclear-regulatory-commission-for-77-mwe" target="_blank">NuScale Power</a></span>
+      <span class="source-tag"><a href="https://en.wikipedia.org/wiki/Small_modular_reactor" target="_blank">Wikipedia SMR</a></span>
+      <span class="source-tag"><a href="https://itif.org/publications/2025/04/14/small-modular-reactors-a-realist-approach-to-the-future-of-nuclear-power/" target="_blank">ITIF Report 2025</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
